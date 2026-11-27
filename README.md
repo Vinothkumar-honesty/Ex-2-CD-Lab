@@ -33,42 +33,51 @@
 
 # INPUT
 
-```%{
+```
+
+%{
 #include <stdio.h>
 #include <ctype.h>
 %}
 
 %%
-
 "if"        { printf("Keyword: %s\n", yytext); }
 "else"      { printf("Keyword: %s\n", yytext); }
 "while"     { printf("Keyword: %s\n", yytext); }
 "for"       { printf("Keyword: %s\n", yytext); }
 
 [0-9]+      { printf("Number: %s\n", yytext); }
-[a-zA-Z_][a-zA-Z0-9_]*   { printf("Identifier: %s\n", yytext); }
+
+[a-zA-Z_][a-zA-Z0-9_]* {
+    printf("Identifier: %s\n", yytext);
+}
 
 "=="|"="    { printf("Operator: %s\n", yytext); }
-"+"|"-"|"*"|"/" { printf("Operator: %s\n", yytext); }
+"+"|"-"|"*"|"/" {
+    printf("Operator: %s\n", yytext);
+}
 
-[ \t\n]     ;   // Ignore whitespace
+[ \t\n]+    ;
 .           { printf("Unknown: %s\n", yytext); }
 
 %%
 
-int main(int argc, char **argv) {
+int main(int argc, char **argv)
+{
+    printf("Enter the input:\n");
     yylex();
     return 0;
 }
 
-int yywrap() {
+int yywrap()
+{
     return 1;
 }
+
 ```
 
 # OUTPUT
-
-<img width="769" height="485" alt="image" src="https://github.com/user-attachments/assets/3b89540e-c019-4e05-bc40-567953d2add9" />
+<img width="1920" height="1200" alt="image" src="https://github.com/user-attachments/assets/1df04d02-fe36-4666-8a44-eaa34dca0645" />
 
 # RESULT
 ## The lexical analyzer is implemented using lex and the output is verified.
